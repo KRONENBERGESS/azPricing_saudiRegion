@@ -1,9 +1,9 @@
 import requests
 import os
 import pandas as pd
-from tenacity import retry, stop_after_attempt, wait_exponential
+# from tenacity import retry, stop_after_attempt, wait_exponential
 import urllib.parse 
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -13,11 +13,7 @@ connection_string = os.getenv("SQL_CONNECTION_STRING")
 params = urllib.parse.quote_plus(connection_string)
 
 engine =create_engine(f"mssql+pyodbc:///?odbc_connect={params}")
-
-with engine.connect() as conn:
-        result = conn.execute(text("select 'hello world'"))
-        print(result.all())
-
+ 
 # saudiarabiaeast_url = "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=armRegionName eq 'saudiarabiaeast'"
 
 # r = requests.Session()
