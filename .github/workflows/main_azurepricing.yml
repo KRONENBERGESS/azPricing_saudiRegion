@@ -81,4 +81,3 @@ jobs:
           app-name: 'AzurePricing'
           slot-name: 'Production'
           package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
-          publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_0A1E5CE96DA249C1A937992C1B79AA58 }}
